@@ -33,13 +33,16 @@ function getTodayFormatted() {
 
 function lookupCrypto() {
 	var symbol = $('#cryptoSymbol').val().trim().toUpperCase();
+	console.log('Symbol entered:', symbol);
 
 	if (!symbol) {
+		console.log('No symbol entered, exiting lookupCrypto()');
 		return;
 	}
 
 	// Step 1: search by symbol to get the CoinPaprika coin id
 	$.getJSON('https://api.coinpaprika.com/v1/search?q=' + symbol + '&c=currencies&limit=1', function(searchResult) {
+		console.log('Search API response:', searchResult);
 		if (!searchResult.currencies || searchResult.currencies.length === 0) {
 			$('#cryptoSymbolDisplay').text('Not found');
 			$('#resultArea').html('No coin found for symbol: ' + symbol);
@@ -48,10 +51,12 @@ function lookupCrypto() {
 
 		var coinId = searchResult.currencies[0].id;
 		var coinName = searchResult.currencies[0].name;
+		console.log('Resolved coin:', coinId, coinName);
 		$('#cryptoSymbolDisplay').text(coinName);
 
 		// Step 2: fetch ticker data for that coin id
 		$.getJSON('https://api.coinpaprika.com/v1/tickers/' + coinId, function(data) {
+			console.log('Ticker API response:', data);
 			var price = data.quotes.USD.price;
 			var pctChange24h = data.quotes.USD.percent_change_24h;
 
@@ -78,6 +83,7 @@ function lookupCrypto() {
 <BODY>
 
 <h1 style="text-align:center; font-size:15px;">Cryptocurrency</h1>
+<p style="text-align:center; font-size:12px; margin:4px 0;">Google Analytics Enabled</p>
 
 <div>
 	<label for="cryptoSymbol">Enter Symbol</label>
