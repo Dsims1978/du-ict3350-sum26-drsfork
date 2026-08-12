@@ -1,11 +1,17 @@
 <HTML>
 <HEAD>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/utils.js"></script>
 <style>
+	* {
+		box-sizing: border-box;
+	}
 	body {
 		font-family: Arial, sans-serif;
 		text-align: center;
+		margin: 0;
+		padding: 8px;
 	}
 	.crypto-submit {
 		background-color: green;
@@ -16,11 +22,65 @@
 	}
 	.crypto-result {
 		margin-top: 3px;
-		font-size: 11px; 
-	}	
+		font-size: 11px;
+	}
 	.crypto-result p {
-    margin: 3px 0;
-}
+		margin: 3px 0;
+	}
+	#cryptoSymbol,
+	#cryptoSymbolDisplay {
+		width: 60px;
+		background-color: aqua;
+		color: black;
+		display: inline-block;
+		padding: 4px;
+		border: 1px solid #333;
+	}
+	h1 {
+		font-size: 15px;
+	}
+
+	/* Standalone view: applied by JS when this page is NOT inside an iframe.
+	   Enlarges everything for a full browser/mobile view. */
+	body.standalone-view {
+		max-width: 500px;
+		margin: 0 auto;
+		padding: 24px;
+	}
+	body.standalone-view h1 {
+		font-size: 28px;
+	}
+	body.standalone-view p {
+		font-size: 16px;
+	}
+	body.standalone-view .crypto-result {
+		font-size: 18px;
+	}
+	body.standalone-view #cryptoSymbol,
+	body.standalone-view #cryptoSymbolDisplay {
+		width: 110px;
+		font-size: 18px;
+		padding: 10px;
+	}
+	body.standalone-view .crypto-submit {
+		font-size: 18px;
+		padding: 10px 20px;
+	}
+
+	/* Mobile screens: stack the input row instead of forcing it side by side */
+	@media (max-width: 480px) {
+		body.standalone-view #cryptoSymbol,
+		body.standalone-view #cryptoSymbolDisplay {
+			display: block;
+			width: 90%;
+			margin: 8px auto;
+		}
+		body.standalone-view .crypto-submit {
+			display: block;
+			width: 90%;
+			margin: 8px auto;
+		}
+	}
 </style>
 <script>
 function getTodayFormatted() {
@@ -82,13 +142,13 @@ function lookupCrypto() {
 </HEAD>
 <BODY>
 
-<h1 style="text-align:center; font-size:15px;">Cryptocurrency</h1>
+<h1 style="text-align:center;">Cryptocurrency</h1>
 <p style="text-align:center; font-size:12px; margin:4px 0;">Google Analytics Enabled</p>
 
 <div>
 	<label for="cryptoSymbol">Enter Symbol</label>
-	<input type="text" id="cryptoSymbol" style="width:60px; background-color:aqua; color:black;" placeholder="e.g. BTC" />
-	<span id="cryptoSymbolDisplay" style="width:60px; background-color:aqua; color:black; display:inline-block; padding:4px; border:1px solid #333;"></span>
+	<input type="text" id="cryptoSymbol" placeholder="e.g. BTC" />
+	<span id="cryptoSymbolDisplay"></span>
 	<button class="crypto-submit" onclick="lookupCrypto();">Submit</button>
 </div>
 
@@ -101,6 +161,14 @@ function lookupCrypto() {
 	<p>Max Supply: <span id="maxSupplyValue">--</span></p>
 </div>
 
+<script>
+	// If this page is loaded on its own (not inside the index.html iframe),
+	// switch to the larger standalone layout.
+	if (window.self === window.top) {
+		document.body.classList.add('standalone-view');
+	}
+</script>
+
 </BODY>
-</HTML> 
+</HTML>
 
