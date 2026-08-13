@@ -7,6 +7,10 @@
 	* {
 		box-sizing: border-box;
 	}
+	html, body {
+		height: 100%;
+		margin: 0;
+	}
 	html {
 		/* Base font size scales fluidly between phone and large desktop widths */
 		font-size: clamp(14px, 1.5vw + 10px, 20px);
@@ -14,10 +18,20 @@
 	body {
 		font-family: Arial, sans-serif;
 		text-align: center;
-		margin: 0;
 		padding: clamp(6px, 2vw, 24px);
-		width: 100%;
 	}
+
+	/* The visible "box" that holds the whole card. Its width AND height
+	   grow with the viewport (via vw/vh + clamp), so the box itself gets
+	   bigger on larger screens, not just the text inside it. */
+	.crypto-card {
+		width: clamp(260px, 90vw, 340px);
+		border: 1px solid #333;
+		border-radius: 8px;
+		padding: clamp(10px, 3vw, 28px);
+		background-color: #f7f7f7;
+	}
+
 	h1 {
 		font-size: clamp(0.95rem, 2vw + 0.5rem, 1.9rem);
 		margin: 0.4em 0;
@@ -65,11 +79,17 @@
 		margin: clamp(2px, 0.5vw, 6px) 0;
 	}
 
-	/* Caps the card's width on very large screens so it doesn't stretch
-	   into an awkward, overly wide single line; still shrinks fluidly below that. */
+	/* Standalone view: when this page is opened on its own (not inside the
+	   dashboard iframe), center the card box both vertically and horizontally
+	   across the full browser window, and let its box grow larger. */
 	body.standalone-view {
-		max-width: 500px;
-		margin: 0 auto;
+		height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	body.standalone-view .crypto-card {
+		width: clamp(300px, 60vw, 600px);
 	}
 </style>
 <script>
@@ -132,28 +152,32 @@ function lookupCrypto() {
 </HEAD>
 <BODY>
 
-<h1 style="text-align:center;">Cryptocurrency</h1>
-<p style="text-align:center; margin:0.3em 0;">Google Analytics Enabled</p>
+<div class="crypto-card">
 
-<div class="crypto-input-row">
-	<label for="cryptoSymbol">Enter Symbol</label>
-	<input type="text" id="cryptoSymbol" placeholder="e.g. BTC" />
-	<span id="cryptoSymbolDisplay"></span>
-	<button class="crypto-submit" onclick="lookupCrypto();">Submit</button>
-</div>
+	<h1 style="text-align:center;">Cryptocurrency</h1>
+	<p style="text-align:center; margin:0.3em 0;">Google Analytics Enabled</p>
 
-<div id="resultArea" class="crypto-result">
-	<p>Current Value: <span id="priceValue">--</span></p>
-	<p>24hr Change: <span id="changeValue">--</span></p>
-	<p>Date: <span id="dateValue">--</span></p>
-	<p>Rank: <span id="rankValue">--</span></p>
-	<p>Total Supply: <span id="totalSupplyValue">--</span></p>
-	<p>Max Supply: <span id="maxSupplyValue">--</span></p>
+	<div class="crypto-input-row">
+		<label for="cryptoSymbol">Enter Symbol</label>
+		<input type="text" id="cryptoSymbol" placeholder="e.g. BTC" />
+		<span id="cryptoSymbolDisplay"></span>
+		<button class="crypto-submit" onclick="lookupCrypto();">Submit</button>
+	</div>
+
+	<div id="resultArea" class="crypto-result">
+		<p>Current Value: <span id="priceValue">--</span></p>
+		<p>24hr Change: <span id="changeValue">--</span></p>
+		<p>Date: <span id="dateValue">--</span></p>
+		<p>Rank: <span id="rankValue">--</span></p>
+		<p>Total Supply: <span id="totalSupplyValue">--</span></p>
+		<p>Max Supply: <span id="maxSupplyValue">--</span></p>
+	</div>
+
 </div>
 
 <script>
 	// If this page is loaded on its own (not inside the index.html iframe),
-	// apply the standalone width cap so large screens don't stretch too wide.
+	// switch to the centered, larger standalone layout.
 	if (window.self === window.top) {
 		document.body.classList.add('standalone-view');
 	}
@@ -161,4 +185,3 @@ function lookupCrypto() {
 
 </BODY>
 </HTML>
-
