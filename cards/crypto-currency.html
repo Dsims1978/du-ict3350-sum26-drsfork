@@ -7,79 +7,69 @@
 	* {
 		box-sizing: border-box;
 	}
+	html {
+		/* Base font size scales fluidly between phone and large desktop widths */
+		font-size: clamp(14px, 1.5vw + 10px, 20px);
+	}
 	body {
 		font-family: Arial, sans-serif;
 		text-align: center;
 		margin: 0;
-		padding: 8px;
+		padding: clamp(6px, 2vw, 24px);
+		width: 100%;
+	}
+	h1 {
+		font-size: clamp(0.95rem, 2vw + 0.5rem, 1.9rem);
+		margin: 0.4em 0;
+	}
+	p {
+		font-size: clamp(0.7rem, 1vw + 0.4rem, 1.1rem);
+	}
+
+	/* Input row: flex + wrap lets it reflow naturally at any width,
+	   instead of relying on one fixed breakpoint. */
+	.crypto-input-row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: clamp(4px, 1vw, 12px);
+		width: 100%;
+	}
+	label {
+		font-size: clamp(0.75rem, 1vw + 0.4rem, 1.1rem);
+	}
+	#cryptoSymbol,
+	#cryptoSymbolDisplay {
+		width: clamp(60px, 15vw, 140px);
+		background-color: aqua;
+		color: black;
+		display: inline-block;
+		padding: clamp(3px, 0.6vw, 10px);
+		border: 1px solid #333;
+		font-size: clamp(0.75rem, 1vw + 0.4rem, 1.1rem);
 	}
 	.crypto-submit {
 		background-color: green;
 		color: white;
 		border: 1px solid #333;
-		padding: 5px 10px;
+		padding: clamp(4px, 0.8vw, 10px) clamp(8px, 1.5vw, 20px);
 		cursor: pointer;
+		font-size: clamp(0.75rem, 1vw + 0.4rem, 1.1rem);
 	}
 	.crypto-result {
-		margin-top: 3px;
-		font-size: 11px;
+		margin-top: clamp(2px, 0.5vw, 10px);
+		font-size: clamp(0.7rem, 1vw + 0.4rem, 1.15rem);
 	}
 	.crypto-result p {
-		margin: 3px 0;
-	}
-	#cryptoSymbol,
-	#cryptoSymbolDisplay {
-		width: 60px;
-		background-color: aqua;
-		color: black;
-		display: inline-block;
-		padding: 4px;
-		border: 1px solid #333;
-	}
-	h1 {
-		font-size: 15px;
+		margin: clamp(2px, 0.5vw, 6px) 0;
 	}
 
-	/* Standalone view: applied by JS when this page is NOT inside an iframe.
-	   Enlarges everything for a full browser/mobile view. */
+	/* Caps the card's width on very large screens so it doesn't stretch
+	   into an awkward, overly wide single line; still shrinks fluidly below that. */
 	body.standalone-view {
 		max-width: 500px;
 		margin: 0 auto;
-		padding: 24px;
-	}
-	body.standalone-view h1 {
-		font-size: 28px;
-	}
-	body.standalone-view p {
-		font-size: 16px;
-	}
-	body.standalone-view .crypto-result {
-		font-size: 18px;
-	}
-	body.standalone-view #cryptoSymbol,
-	body.standalone-view #cryptoSymbolDisplay {
-		width: 110px;
-		font-size: 18px;
-		padding: 10px;
-	}
-	body.standalone-view .crypto-submit {
-		font-size: 18px;
-		padding: 10px 20px;
-	}
-
-	/* Mobile screens: stack the input row instead of forcing it side by side */
-	@media (max-width: 480px) {
-		body.standalone-view #cryptoSymbol,
-		body.standalone-view #cryptoSymbolDisplay {
-			display: block;
-			width: 90%;
-			margin: 8px auto;
-		}
-		body.standalone-view .crypto-submit {
-			display: block;
-			width: 90%;
-			margin: 8px auto;
-		}
 	}
 </style>
 <script>
@@ -143,9 +133,9 @@ function lookupCrypto() {
 <BODY>
 
 <h1 style="text-align:center;">Cryptocurrency</h1>
-<p style="text-align:center; font-size:12px; margin:4px 0;">Google Analytics Enabled</p>
+<p style="text-align:center; margin:0.3em 0;">Google Analytics Enabled</p>
 
-<div>
+<div class="crypto-input-row">
 	<label for="cryptoSymbol">Enter Symbol</label>
 	<input type="text" id="cryptoSymbol" placeholder="e.g. BTC" />
 	<span id="cryptoSymbolDisplay"></span>
@@ -163,7 +153,7 @@ function lookupCrypto() {
 
 <script>
 	// If this page is loaded on its own (not inside the index.html iframe),
-	// switch to the larger standalone layout.
+	// apply the standalone width cap so large screens don't stretch too wide.
 	if (window.self === window.top) {
 		document.body.classList.add('standalone-view');
 	}
